@@ -3,20 +3,18 @@
 **BayesianBenter** provides closed-form Gibbs samplers for Bayesian
 inference in the **Benter (1994)** model for ranking data. The Benter
 model generalizes Plackett-Luce by adding stage-specific *dampening*
-exponents $`\alpha_r \in (0, 1]`$ that down-weight the information in
-later ranking stages:
+exponents \alpha_r \in (0, 1\] that down-weight the information in later
+ranking stages:
 
-``` math
-p(\pi_i \mid \lambda, \alpha) = \prod_{r=1}^{J-1}
-  \frac{\lambda_{w_{ir}}^{\alpha_r}}{\sum_{j \in R_{ir}} \lambda_j^{\alpha_r}}.
-```
+p(\pi_i \mid \lambda, \alpha) = \prod\_{r=1}^{J-1}
+\frac{\lambda\_{w\_{ir}}^{\alpha_r}}{\sum\_{j \in R\_{ir}}
+\lambda_j^{\alpha_r}}.
 
 Estimation uses a positive-stable frailty data augmentation that
-restores conjugacy: the item worths $`\lambda`$ are drawn exactly from
-Gamma full conditionals, and each dampening exponent $`\alpha_r`$ is
-updated by Metropolis-Hastings on its collapsed conditional. Both
-**complete** and **partial (top-$`R`$)** rankings are supported through
-a single entry point.
+restores conjugacy: the item worths \lambda are drawn exactly from Gamma
+full conditionals, and each dampening exponent \alpha_r is updated by
+Metropolis-Hastings on its collapsed conditional. Both **complete** and
+**partial (top-R)** rankings are supported through a single entry point.
 
 ## Installation
 

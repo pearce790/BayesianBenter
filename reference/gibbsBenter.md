@@ -6,7 +6,7 @@ stage-specific *dampening* exponents \\\alpha_r \in (0, 1\]\\ that
 down-weight the information in later ranking stages: \$\$p(\pi_i \mid
 \lambda, \alpha) = \prod\_{r=1}^{J-1}
 \frac{\lambda\_{w\_{ir}}^{\alpha_r}}{\sum\_{j \in R\_{ir}}
-\lambda_j^{\alpha_r}},\$\$ where \\\lambda_j \> 0\\ are item worths,
+\lambda_j^{\alpha_r}},\$\$ where \\\lambda_j \gt 0\\ are item worths,
 \\w\_{ir}\\ is the item placed \\r\\th by voter \\i\\, and \\R\_{ir}\\
 is the set of items still at risk at stage \\r\\. Inference uses a
 positive-stable frailty data augmentation that restores conjugacy, so
@@ -28,7 +28,7 @@ gibbsBenter(
   iters = 1000,
   mh_iters = 5,
   burnin = 0.5,
-  verbose = FALSE
+  verbose = TRUE
 )
 ```
 
@@ -142,12 +142,10 @@ lambda <- lambda / sum(lambda)
 alpha  <- c(1, 0.9, 0.8, 0.7)
 pi <- rBenter(200, lambda, alpha)
 
-# \donttest{
 fit <- gibbsBenter(pi, J = 5, a = 1, b = 1, c = 1, d = 1,
-                   iters = 400, burnin = 0.5)
+                   iters = 400, burnin = 0.5, verbose = FALSE)
 colMeans(fit$lambda)   # posterior mean worths (vs. truth `lambda`)
 #> [1] 0.41990139 0.20843699 0.18133789 0.10639968 0.08392406
 colMeans(fit$alpha)    # posterior mean dampening (vs. truth `alpha`)
 #> [1] 1.0000000 0.8617744 0.7392397 0.6400031
-# }
 ```

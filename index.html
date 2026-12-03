@@ -10,7 +10,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" sizes="any" href="favicon.ico">
 <link rel="manifest" href="site.webmanifest">
-<script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="katex-auto.js"></script><script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
 <link href="deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
@@ -66,12 +67,12 @@
 </div>
 <!-- badges: start -->
 
-<p><strong>BayesianBenter</strong> provides closed-form Gibbs samplers for Bayesian inference in the <strong>Benter (1994)</strong> model for ranking data. The Benter model generalizes Plackett-Luce by adding stage-specific <em>dampening</em> exponents <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>r</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\alpha_r \in (0, 1]</annotation></semantics></math> that down-weight the information in later ranking stages:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>π</mi><mi>i</mi></msub><mo>∣</mo><mi>λ</mi><mo>,</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>J</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><msubsup><mi>λ</mi><msub><mi>w</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><msub><mi>α</mi><mi>r</mi></msub></msubsup><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub></mrow></munder><msubsup><mi>λ</mi><mi>j</mi><msub><mi>α</mi><mi>r</mi></msub></msubsup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><strong>BayesianBenter</strong> provides closed-form Gibbs samplers for Bayesian inference in the <strong>Benter (1994)</strong> model for ranking data. The Benter model generalizes Plackett-Luce by adding stage-specific <em>dampening</em> exponents <span class="math inline">\alpha_r \in (0, 1]</span> that down-weight the information in later ranking stages:</p>
+<p><span class="math display">
 p(\pi_i \mid \lambda, \alpha) = \prod_{r=1}^{J-1}
   \frac{\lambda_{w_{ir}}^{\alpha_r}}{\sum_{j \in R_{ir}} \lambda_j^{\alpha_r}}.
-</annotation></semantics></math></p>
-<p>Estimation uses a positive-stable frailty data augmentation that restores conjugacy: the item worths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> are drawn exactly from Gamma full conditionals, and each dampening exponent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\alpha_r</annotation></semantics></math> is updated by Metropolis-Hastings on its collapsed conditional. Both <strong>complete</strong> and <strong>partial (top-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>)</strong> rankings are supported through a single entry point.</p>
+</span></p>
+<p>Estimation uses a positive-stable frailty data augmentation that restores conjugacy: the item worths <span class="math inline">\lambda</span> are drawn exactly from Gamma full conditionals, and each dampening exponent <span class="math inline">\alpha_r</span> is updated by Metropolis-Hastings on its collapsed conditional. Both <strong>complete</strong> and <strong>partial (top-<span class="math inline">R</span>)</strong> rankings are supported through a single entry point.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
