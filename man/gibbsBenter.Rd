@@ -4,19 +4,9 @@
 \alias{gibbsBenter}
 \title{Bayesian estimation of the Benter ranking model}
 \usage{
-gibbsBenter(
-  pi,
-  J,
-  a,
-  b,
-  c,
-  d,
-  alpha_min = 0,
-  iters = 1000,
-  mh_iters = 5,
-  burnin = 0.5,
-  verbose = TRUE
-)
+gibbsBenter(pi, J, a, b, c, d, alpha_min = 0,
+            iters = 1000, mh_iters = 5, burnin = 0.5,
+            verbose = TRUE)
 }
 \arguments{
 \item{pi}{A ranking data set: an integer matrix (or data frame, or a single

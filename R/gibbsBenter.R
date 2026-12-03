@@ -24,6 +24,11 @@
 #' observed rank are identifiable, so `alpha_r` for stages beyond the longest
 #' observed ranking are neither updated nor returned (reported as `NA`). The
 #' item worths \eqn{\lambda} for all `J` items are always estimated.
+#' 
+#' @usage
+#' gibbsBenter(pi, J, a, b, c, d, alpha_min = 0,
+#'             iters = 1000, mh_iters = 5, burnin = 0.5,
+#'             verbose = TRUE)
 #'
 #' @param pi A ranking data set: an integer matrix (or data frame, or a single
 #'   vector interpreted as one ranking) with one ranking per row. Entry
