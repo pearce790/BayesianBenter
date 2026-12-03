@@ -21,20 +21,22 @@ knitr::opts_chunk$set(
 <!-- badges: end -->
 
 **BayesianBenter** provides closed-form Gibbs samplers for Bayesian inference
-in the **Benter (1994)** model for ranking data. The Benter model generalizes
-Plackett-Luce by adding stage-specific *dampening* exponents
-$\alpha_r \in (0, 1]$ that down-weight the information in later ranking stages:
+in the **Benter model (1994)** for partial and complete rankings. The Benter model generalizes
+popular Plackett-Luce model by adding stage-specific *dampening* parameters,
+$\alpha_r \in (0, 1]$, that add noise to later ranking stages:
 
 $$
 p(\pi_i \mid \lambda, \alpha) = \prod_{r=1}^{J-1}
-  \frac{\lambda_{w_{ir}}^{\alpha_r}}{\sum_{j \in R_{ir}} \lambda_j^{\alpha_r}}.
+  \frac{\lambda_{\pi_i(r)}^{\alpha_r}}{\sum_{s=r}^J \lambda_{\pi_i(s)}^{\alpha_r}},
 $$
+where $\pi_i$ is the $i^\text{th}$ ranking observation and $\pi_i(r)$ is the item
+in rank $r$ of observation $i$.
 
-Estimation uses a positive-stable frailty data augmentation that restores
-conjugacy: the item worths $\lambda$ are drawn exactly from Gamma full
-conditionals, and each dampening exponent $\alpha_r$ is updated by
-Metropolis-Hastings on its collapsed conditional. Both **complete** and
-**partial (top-$R$)** rankings are supported through a single entry point.
+Estimation relies on a two-stage data augmentation scheme for the Benter model, 
+based on *positive $\alpha$-stable* and *exponential* random variables, that restores
+conjugacy: Parameters $\lambda$ are updated exactly from Gamma full posteriors and
+$\alpha$ parameters are updated simply via Metropolis-Hastings on a collapsed conditional.
+Both **complete** and **partial (top-$R$)** rankings are supported.
 
 ## Installation
 
@@ -66,10 +68,11 @@ rbind(truth = lambda, posterior_mean = colMeans(fit$lambda))
 rbind(truth = alpha,  posterior_mean = colMeans(fit$alpha))
 ```
 
-Partial rankings are passed the same way: leave unranked positions as `NA`
-(or supply fewer than `J` columns) and `gibbsBenter()` routes them to the
-partial-ranking sampler automatically. Only the dampening parameters up to the
-deepest observed rank are estimated; the rest are returned as `NA`.
+
+The data input `pi` should be an $N\times R$ matrix, with one row per ranking
+observation. $R$ is the length of the longest ranking. When rankings vary in length,
+unranked positions should be inputted as `NA` values.  Only dampening parameters
+up to the deepest observed rank are estimated.
 
 ## References
 

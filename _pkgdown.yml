@@ -2,6 +2,7 @@ url: https://pearce790.github.io/BayesianBenter/
 
 template:
   bootstrap: 5
+  math-rendering: katex
   bslib:
     primary: "#1f5c99"
     base_font: {google: "Source Sans Pro"}

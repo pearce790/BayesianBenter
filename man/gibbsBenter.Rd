@@ -15,7 +15,7 @@ gibbsBenter(
   iters = 1000,
   mh_iters = 5,
   burnin = 0.5,
-  verbose = FALSE
+  verbose = TRUE
 )
 }
 \arguments{
@@ -72,7 +72,7 @@ model generalizes the Plackett-Luce model by introducing stage-specific
 information in later ranking stages:
 \deqn{p(\pi_i \mid \lambda, \alpha) = \prod_{r=1}^{J-1}
   \frac{\lambda_{w_{ir}}^{\alpha_r}}{\sum_{j \in R_{ir}} \lambda_j^{\alpha_r}},}
-where \eqn{\lambda_j > 0} are item worths, \eqn{w_{ir}} is the item placed
+where \eqn{\lambda_j \gt 0} are item worths, \eqn{w_{ir}} is the item placed
 \eqn{r}th by voter \eqn{i}, and \eqn{R_{ir}} is the set of items still at risk
 at stage \eqn{r}. Inference uses a positive-stable frailty data augmentation
 that restores conjugacy, so the worths are drawn exactly from Gamma full
@@ -99,12 +99,10 @@ lambda <- lambda / sum(lambda)
 alpha  <- c(1, 0.9, 0.8, 0.7)
 pi <- rBenter(200, lambda, alpha)
 
-\donttest{
 fit <- gibbsBenter(pi, J = 5, a = 1, b = 1, c = 1, d = 1,
-                   iters = 400, burnin = 0.5)
+                   iters = 400, burnin = 0.5, verbose = FALSE)
 colMeans(fit$lambda)   # posterior mean worths (vs. truth `lambda`)
 colMeans(fit$alpha)    # posterior mean dampening (vs. truth `alpha`)
-}
 
 }
 \references{
