@@ -17,19 +17,9 @@ conditional.
 ## Usage
 
 ``` r
-gibbsBenter(
-  pi,
-  J,
-  a,
-  b,
-  c,
-  d,
-  alpha_min = 0,
-  iters = 1000,
-  mh_iters = 5,
-  burnin = 0.5,
-  verbose = TRUE
-)
+gibbsBenter(pi, J, a, b, c, d, alpha_min = 0,
+            iters = 1000, mh_iters = 5, burnin = 0.5,
+            verbose = TRUE)
 ```
 
 ## Arguments
